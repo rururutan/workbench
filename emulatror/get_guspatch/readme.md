@@ -8,7 +8,7 @@ See the [original URL](https://kakurasan.blogspot.com/2017/04/eawplus-gus-patch.
 
 This repository has been modified from the original script with the following two changes:
 
-* Fixed a broken file
+* Fixed a broken link
 
 * Fixed a part that did not work with Python 3.13
 
