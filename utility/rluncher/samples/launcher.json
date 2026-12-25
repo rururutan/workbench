@@ -1,0 +1,40 @@
+{
+  "UseAcrylic": true,
+  "Items": [
+    {
+      "Name": "メモ帳",
+      "Path": "C:\\Windows\\System32\\notepad.exe"
+    },
+    {
+      "Name": "サービス",
+      "Path": "C:\\Windows\\System32\\services.msc"
+    },
+    {
+      "Name": "Windows 設定",
+      "Children": [
+        {
+          "Name": "設定ホーム",
+          "Path": "ms-settings:"
+        },
+        {
+          "Name": "ディスプレイ",
+          "Path": "ms-settings:display"
+        },
+        {
+          "Name": "Windows Update",
+          "Path": "ms-settings:windowsupdate"
+        }
+      ]
+    },
+    {
+      "Name": "ストアアプリ",
+      "Children": [
+        {
+          "Name": "電卓",
+          "Path": "C:\\Windows\\explorer.exe",
+          "Arguments": "shell:AppsFolder\\Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"
+        }
+      ]
+    }
+  ]
+}

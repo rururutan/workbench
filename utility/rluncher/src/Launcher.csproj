@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\RLauncher.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Launcher</RootNamespace>
+    <AssemblyName>Launcher</AssemblyName>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests\**" />
+    <InternalsVisibleTo Include="Launcher.Tests" />
+    <!-- LauncherTray は独立プロジェクトなので、このプロジェクトのデフォルト コンパイル対象から除外する -->
+    <Compile Remove="LauncherTray\**" />
+    <ApplicationDefinition Remove="LauncherTray\**" />
+    <Page Remove="LauncherTray\**" />
+    <EmbeddedResource Remove="LauncherTray\**" />
+    <None Remove="LauncherTray\**" />
+  </ItemGroup>
+
+</Project>

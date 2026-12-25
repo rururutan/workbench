@@ -1,0 +1,64 @@
+<Window x:Class="Launcher.Views.InstalledAppsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="インストール済みアプリ" Width="460" Height="510"
+        MinWidth="320" MinHeight="280" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" Topmost="True"
+        Background="{DynamicResource MenuBackgroundBrush}" Foreground="{DynamicResource MenuTextBrush}">
+    <Window.Resources>
+        <ResourceDictionary Source="/Launcher;component/Themes/DialogButtons.xaml"/>
+    </Window.Resources>
+    <DockPanel Margin="16">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Label Target="{Binding ElementName=SearchBox}" Content="検索" Padding="0,0,12,0"
+                   VerticalAlignment="Center" Foreground="{DynamicResource MenuTextBrush}"/>
+            <TextBox x:Name="SearchBox" Padding="8,5" TextChanged="SearchChanged" PreviewKeyDown="SearchKeyDown"
+                     Foreground="{DynamicResource MenuTextBrush}" Background="{DynamicResource MenuInputBrush}"
+                     BorderBrush="{DynamicResource MenuBorderBrush}"/>
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="SelectButton" Content="選択" Style="{StaticResource DialogButtonStyle}" Margin="0,0,8,0"
+                        IsDefault="True" IsEnabled="False" Click="SelectApp"/>
+                <Button Content="キャンセル" Style="{StaticResource DialogButtonStyle}" IsCancel="True"/>
+            </StackPanel>
+            <TextBlock x:Name="Status" VerticalAlignment="Center" Text="読み込み中…"/>
+        </DockPanel>
+        <ListBox x:Name="AppList" VirtualizingPanel.VirtualizationMode="Standard" SelectionChanged="SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 BorderBrush="{DynamicResource MenuBorderBrush}" Background="{DynamicResource MenuInputBrush}">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
+                    <EventSetter Event="MouseDoubleClick" Handler="SelectApp"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <Border x:Name="Row" Background="Transparent" Padding="8,5" CornerRadius="4">
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Row" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Row" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
+                                        <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                                        <Setter TargetName="Row" Property="BorderThickness" Value="3,0,0,0"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel ToolTip="{Binding TooltipText}">
+                        <Image Loaded="RequestIcon" Source="{Binding IconImage}" Width="24" Height="24" Margin="0,0,10,0"/>
+                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>

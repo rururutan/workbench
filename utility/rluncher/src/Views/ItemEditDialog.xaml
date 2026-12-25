@@ -1,0 +1,118 @@
+<Window x:Class="Launcher.Views.ItemEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="項目の設定"
+        Width="480"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Foreground="{DynamicResource MenuTextBrush}"
+        Background="{DynamicResource MenuBackgroundBrush}">
+    <Window.Resources>
+        <ResourceDictionary Source="/Launcher;component/Themes/DialogButtons.xaml"/>
+    </Window.Resources>
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="110"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 名前 -->
+        <TextBlock Grid.Row="0" Text="名前:" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="NameBox"
+                 Grid.Row="0" Grid.Column="1" Margin="0,5" Padding="5,3"
+                 Foreground="{DynamicResource MenuTextBrush}"
+                 Background="{DynamicResource MenuInputBrush}"
+                 BorderBrush="{DynamicResource MenuBorderBrush}"/>
+
+        <!-- プログラム -->
+        <TextBlock x:Name="PathLabel" Grid.Row="1" Text="プログラム:" VerticalAlignment="Center" Margin="0,5"/>
+        <Grid x:Name="PathRow" Grid.Row="1" Grid.Column="1" Margin="0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="PathBox" Padding="5,3"
+                     Foreground="{DynamicResource MenuTextBrush}"
+                     Background="{DynamicResource MenuInputBrush}"
+                     BorderBrush="{DynamicResource MenuBorderBrush}"/>
+            <Button Grid.Column="1" Content="参照..." Margin="8,0,0,0"
+                    Style="{StaticResource DialogButtonStyle}"
+                    Click="BrowsePathButton_Click"/>
+        </Grid>
+
+        <!-- 引数 -->
+        <TextBlock x:Name="ArgsLabel" Grid.Row="2" Text="引数:" VerticalAlignment="Center" Margin="0,5"/>
+        <TextBox x:Name="ArgumentsBox"
+                 Grid.Row="2" Grid.Column="1" Margin="0,5" Padding="5,3"
+                 Foreground="{DynamicResource MenuTextBrush}"
+                 Background="{DynamicResource MenuInputBrush}"
+                 BorderBrush="{DynamicResource MenuBorderBrush}"/>
+
+        <!-- カレントディレクトリ -->
+        <TextBlock x:Name="WorkDirLabel" Grid.Row="3" Text="カレントディレクトリ:" VerticalAlignment="Center" Margin="0,5"/>
+        <Grid x:Name="WorkDirRow" Grid.Row="3" Grid.Column="1" Margin="0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="WorkingDirectoryBox" Padding="5,3"
+                     Foreground="{DynamicResource MenuTextBrush}"
+                     Background="{DynamicResource MenuInputBrush}"
+                     BorderBrush="{DynamicResource MenuBorderBrush}"/>
+            <Button Grid.Column="1" Content="参照..." Margin="8,0,0,0"
+                    Style="{StaticResource DialogButtonStyle}"
+                    Click="BrowseWorkDirButton_Click"/>
+        </Grid>
+
+        <!-- 管理者権限 -->
+        <TextBlock x:Name="AdminLabel" Grid.Row="4" Text="管理者権限:" VerticalAlignment="Center" Margin="0,5"/>
+        <CheckBox x:Name="RunAsAdminCheck"
+                  Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" Margin="0,5"
+                  Foreground="{DynamicResource MenuTextBrush}"
+                  Content="管理者権限で実行する (UAC 確認が表示されます)"/>
+
+        <!-- アイコン -->
+        <TextBlock x:Name="IconLabel" Grid.Row="5" Text="アイコン画像:" VerticalAlignment="Center" Margin="0,5"/>
+        <Grid x:Name="IconRow" Grid.Row="5" Grid.Column="1" Margin="0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="IconPathBox" Padding="5,3"
+                     Foreground="{DynamicResource MenuTextBrush}"
+                     Background="{DynamicResource MenuInputBrush}"
+                     BorderBrush="{DynamicResource MenuBorderBrush}"/>
+            <Button Grid.Column="1" Content="参照..." Margin="8,0,0,0"
+                    Style="{StaticResource DialogButtonStyle}"
+                    Click="BrowseIconButton_Click"/>
+        </Grid>
+
+        <Button x:Name="ChooseAppButton" Grid.Row="6" Grid.ColumnSpan="2"
+                HorizontalAlignment="Left" Margin="0,14,0,0"
+                Style="{StaticResource DialogButtonStyle}"
+                Content="インストール済みアプリから選択…" Click="ChooseAppButton_Click"/>
+
+        <!-- OK / キャンセル -->
+        <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button x:Name="OkButton" Content="OK" IsDefault="True"
+                    Style="{StaticResource DialogButtonStyle}"
+                    Margin="0,0,8,0"
+                    Click="OkButton_Click"/>
+            <Button Content="キャンセル" IsCancel="True"
+                    Style="{StaticResource DialogButtonStyle}"/>
+        </StackPanel>
+    </Grid>
+</Window>

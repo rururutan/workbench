@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Launcher.csproj" />
+  <Project Path="src/LauncherTray/LauncherTray.csproj" />
+  <Project Path="src/Tests/Launcher.Tests.csproj" />
+</Solution>

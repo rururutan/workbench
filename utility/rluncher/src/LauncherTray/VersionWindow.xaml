@@ -1,0 +1,23 @@
+<Window x:Class="LauncherTray.VersionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="バージョン情報"
+        Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="True"
+        Background="{DynamicResource MenuBackgroundBrush}">
+    <StackPanel Margin="16">
+        <TextBlock Text="プログラムランチャー (Luncher)"
+                   FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"
+                   Foreground="{DynamicResource MenuTextBrush}"/>
+        <TextBlock x:Name="Body"
+                   FontFamily="Consolas" FontSize="13"
+                   Foreground="{DynamicResource MenuTextBrush}"
+                   TextWrapping="Wrap"/>
+        <TextBlock Text="アイコンを差し替える場合は、exe と同じ場所に launcher.ico を配置してください (トレイ / タスクバー / ダイアログすべてに反映されます)。"
+                   FontSize="11" Margin="0,12,0,0"
+                   Foreground="{DynamicResource MenuSubtleTextBrush}"
+                   TextWrapping="Wrap"/>
+    </StackPanel>
+</Window>

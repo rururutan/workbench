@@ -1,0 +1,168 @@
+<Window x:Class="Launcher.Views.MenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="プログラムランチャー"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True"
+        Topmost="True"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        FocusManager.FocusedElement="{Binding ElementName=ItemList}"
+        TextOptions.TextFormattingMode="Display"
+        KeyDown="Window_KeyDown">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="-1"
+                      UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+
+        <!-- 項目行のスタイル (ホバーでハイライト) -->
+        <Style x:Key="ItemRowStyle" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="Margin" Value="4,1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTip" Value="{Binding TooltipText}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="RowBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RowBorder" Property="Background"
+                                        Value="{DynamicResource MenuHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="RowBorder" Property="Background"
+                                        Value="{DynamicResource MenuHoverBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- 項目行のデータテンプレート (アイコン + テキスト + カテゴリ矢印) -->
+        <DataTemplate x:Key="ItemTemplate">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!-- アイコン欄: 項目は実行ファイルのアイコン / カテゴリはフォルダーグリフ (汎用ダミー) -->
+                <Grid Grid.Column="0" Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Image Source="{Binding IconImage}"
+                           RenderOptions.BitmapScalingMode="HighQuality">
+                        <Image.Style>
+                            <Style TargetType="Image">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                    <TextBlock Text="&#xE8B7;"
+                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                               FontSize="14"
+                               Foreground="{DynamicResource MenuTextBrush}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <!-- 既定は非表示。カテゴリ行 (IsFolder) のときだけ表示。
+                                     注: 既定値を属性 (ローカル値) ではなく Style Setter で持つ。
+                                     ローカル値はトリガーより優先されるため、属性だとトリガーが効かない -->
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsFolder}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+                <TextBlock Grid.Column="1"
+                           Text="{Binding Name}"
+                           VerticalAlignment="Center"
+                           FontSize="13"
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource MenuTextBrush}"/>
+                <TextBlock Grid.Column="2"
+                           Text="›"
+                           Margin="12,0,4,0"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{DynamicResource MenuSubtleTextBrush}"
+                           Visibility="{Binding IsFolder, Converter={StaticResource BoolToVisibility}}"/>
+            </Grid>
+        </DataTemplate>
+
+
+    </Window.Resources>
+
+    <!-- コンテキストメニュー風の外枠 -->
+    <Border Background="{DynamicResource MenuBackgroundBrush}"
+            BorderBrush="{DynamicResource MenuBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            MinWidth="240"
+            MaxWidth="420">
+
+        <Grid Margin="0,6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 項目一覧 -->
+            <ListBox x:Name="ItemList"
+                     Grid.Row="0"
+                     ItemTemplate="{StaticResource ItemTemplate}"
+                     ItemContainerStyle="{StaticResource ItemRowStyle}"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Margin="4,0"
+                     MaxHeight="480"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     PreviewMouseLeftButtonUp="ItemList_PreviewMouseLeftButtonUp"
+                     PreviewMouseRightButtonUp="ItemList_PreviewMouseRightButtonUp">
+                <ListBox.Resources>
+                    <ResourceDictionary Source="/Launcher;component/Themes/MenuScrollBar.xaml"/>
+                </ListBox.Resources>
+            </ListBox>
+
+            <!-- 区切り線 -->
+            <Separator Grid.Row="1" Height="1" Margin="8,4"
+                       Background="{DynamicResource MenuSeparatorBrush}"/>
+
+            <Border x:Name="Footer" Grid.Row="2" Height="26" Background="Transparent"
+                    AutomationProperties.Name="追加メニュー">
+                <Border.ContextMenu>
+                    <ContextMenu Style="{DynamicResource AddMenuStyle}">
+                        <ContextMenu.Resources>
+                            <ResourceDictionary Source="/Launcher;component/Themes/AddMenu.xaml"/>
+                        </ContextMenu.Resources>
+                        <MenuItem Header="項目を追加" Click="AddButton_Click"/>
+                        <MenuItem Header="カテゴリの追加" Click="AddCategoryButton_Click"/>
+                    </ContextMenu>
+                </Border.ContextMenu>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
